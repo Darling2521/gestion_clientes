@@ -1,0 +1,84 @@
+# Sistema de Gestión de Clientes
+
+Proyecto desarrollado para la materia de Modelado de Software.  
+La idea es cargar un archivo CSV con datos de clientes y poder hacer consultas simples sobre esa información.
+
+---
+
+## ¿Qué hace el sistema?
+
+- Carga los clientes desde un archivo `clientes.csv`
+- Si hay filas con errores en el CSV las ignora y sigue cargando el resto
+- Te muestra cuántos registros se cargaron bien y cuáles tuvieron problemas
+- Tiene un menú para hacer 3 tipos de consulta:
+  - Buscar un cliente por su ID
+  - Ver todos los clientes de una ciudad
+  - Ver todos los clientes ordenados de menor a mayor edad
+
+---
+
+## Cómo ejecutarlo
+
+1. Clonar el repositorio
+2. Asegurarse de tener Python 3.10 o superior instalado
+3. Poner el archivo `clientes.csv` en la misma carpeta que el script
+4. Ejecutar con:
+
+```bash
+python sistema_clientes.py
+```
+
+No necesita instalar ninguna librería externa, solo usa las que vienen con Python.
+
+---
+
+## Estructura del CSV
+
+El archivo debe llamarse `clientes.csv` y tener estas columnas:
+
+```
+id, nombre, email, ciudad, edad
+```
+
+Ejemplo:
+```
+id,nombre,email,ciudad,edad
+1,Juan Pérez,juan@email.com,Quito,25
+2,María López,maria@email.com,Guayaquil,31
+```
+
+---
+
+## Estructura del proyecto
+
+```
+├── app.py   
+├── clientes.csv
+└── README.md
+```
+
+---
+
+## Clases del sistema
+
+El código está organizado siguiendo el diagrama de clases UML del proyecto:
+
+- **Cliente** — representa un cliente con sus datos (id, nombre, email, ciudad, edad)
+- **ValidadorRegistro** — revisa si una fila del CSV tiene datos correctos
+- **CargadorCSV** — abre el archivo y carga solo los registros válidos
+- **RepositorioClientes** — guarda la lista de clientes en memoria
+- **ServicioBusqueda** — tiene los métodos para buscar y filtrar clientes
+- **App** — controla todo el flujo y muestra el menú al usuario
+
+---
+
+## Manejo de errores en el CSV
+
+El sistema está preparado para manejar:
+
+- Filas con campos vacíos o faltantes
+- IDs o edades que no son números
+- Emails sin formato válido
+- Edades con valores imposibles
+
+Cuando encuentra un error en una fila simplemente la omite, muestra un mensaje indicando en qué línea estaba el problema y continúa con el resto.
